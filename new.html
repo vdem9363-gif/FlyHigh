@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyHigh — Новинки | Свежие поступления обуви</title>
+  <meta name="description" content="Новые поступления обуви в магазине FlyHigh. Свежие модели кроссовок от ведущих брендов.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>FH</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .new-badge { position: absolute; top: 15px; right: 15px; background: var(--accent); color: white; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; z-index: 2; }
+    .new-hero { background: linear-gradient(135deg, #000, #2a0a0a); padding: 60px 20px; text-align: center; margin-bottom: 40px; }
+    .new-hero h1 { font-size: 42px; margin-bottom: 15px; color: #fff; }
+    .new-hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 30px; }
+    
+    .size-selector { margin: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .size-btn { background: #222; border: 1px solid #333; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.3s; min-width: 45px; }
+    .size-btn:hover, .size-btn.selected { background: var(--accent); border-color: var(--accent); transform: scale(1.05); }
+    .card .add-to-cart-btn { margin-top: 10px; width: 100%; padding: 10px; }
+    .selected-size-info { font-size: 12px; color: var(--accent); margin-top: 5px; text-align: center; }
+    .card button.add-to-cart-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    #new-products .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    
+    #new-products .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #222;
+      transition: transform 0.3s;
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    #new-products .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px var(--shadow);
+      border-color: #333;
+    }
+    
+    #new-products .card .image-wrapper {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    #new-products .card .placeholder-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 48px;
+    }
+    
+    #new-products .card .placeholder-img span {
+      font-size: 14px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    
+    #new-products .card img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    
+    #new-products .card:hover img {
+      transform: scale(1.05);
+    }
+    
+    #new-products .card h3 {
+      font-size: 18px;
+      margin: 0 0 10px 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+    }
+    
+    #new-products .price {
+      font-size: 22px;
+      margin: 10px 0 15px 0;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+    }
+    
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .filters .btn {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 10px 20px;
+      min-width: 100px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filters .btn:hover, .filters .btn.active {
+      background: var(--accent);
+      border-color: #b00000;
+    }
+    
+    .footer-notification {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1a;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 12px;
+      z-index: 10000;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+      font-size: 14px;
+      max-width: 350px;
+      text-align: center;
+      animation: fadeInUp 0.3s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    
+    @media (max-width: 1024px) {
+      #new-products .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      #new-products .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2C2C2C"/><stop offset="100%" stop-color="#e50914"/></linearGradient></defs><path d="M20 50 L50 20 L80 50 L50 80 Z" fill="url(#grad)"/><circle cx="50" cy="70" r="10" fill="#000"/><text x="50" y="45" font-family="Arial" font-size="12" fill="#C0C0C0" text-anchor="middle">FlyHigh</text></svg>FlyHigh</div>
+    <nav><ul><li><a href="index.html">Главная</a></li><li><a href="collection.html">Коллекции</a></li><li><a href="new.html" style="color: var(--accent);">Новинки</a></li><li><a href="contacts.html">Контакты</a></li></ul></nav>
+    <div class="icons"><button class="btn" id="login-btn">Вход</button><button class="btn" id="register-btn">Регистрация</button><button class="btn primary" id="open-cart">Корзина (<span id="cart-count">0</span>)</button></div>
+  </header>
+
+  <!-- Модальные окна -->
+  <div id="login-modal" class="modal"><div class="modal-content"><span class="close" id="close-login">&times;</span><h2>Вход</h2><form id="login-form"><div class="form-group"><label>Email</label><input type="email" id="login-email" required></div><div class="form-group password-group"><label>Пароль</label><div class="password-input-wrapper"><input type="password" id="login-password" required><button type="button" class="toggle-password">👁️</button></div></div><div class="remember-me"><input type="checkbox" id="remember-login"><label>Запомнить меня</label></div><button type="submit" class="btn primary">Войти</button></form><div class="admin-link"><a href="#" id="admin-login-link">Вход для администратора</a></div></div></div>
+  <div id="register-modal" class="modal"><div class="modal-content"><span class="close" id="close-register">&times;</span><h2>Регистрация</h2><form id="register-form"><div class="form-group"><label>Имя</label><input type="text" id="register-name" required></div><div class="form-group"><label>Email</label><input type="email" id="register-email" required></div><div class="form-group password-group"><label>Пароль</label><div class="password-input-wrapper"><input type="password" id="register-password" required><button type="button" class="toggle-password">👁️</button></div></div><div class="remember-me"><input type="checkbox" id="remember-register"><label>Запомнить меня</label></div><button type="submit" class="btn primary">Зарегистрироваться</button></form></div></div>
+  <div id="admin-modal" class="modal"><div class="modal-content"><span class="close" id="close-admin">&times;</span><h2>Вход для администратора</h2><form id="admin-form"><div class="form-group"><label>Email администратора</label><input type="email" id="admin-email" required></div><div class="form-group password-group"><label>Пароль</label><div class="password-input-wrapper"><input type="password" id="admin-password" required><button type="button" class="toggle-password">👁️</button></div></div><div class="remember-me"><input type="checkbox" id="remember-admin"><label>Запомнить меня</label></div><button type="submit" class="btn primary">Войти</button></form></div></div>
+  <div id="map-choice-modal" class="modal map-choice-modal"><div class="modal-content"><span class="close" id="close-map-choice">&times;</span><h2><i class="fas fa-map-marked-alt"></i> Открыть в навигаторе</h2><div class="map-choice-buttons"><div class="map-choice-btn" data-map="google"><i class="fab fa-google" style="color: #4285F4;"></i><span class="btn-text">Google Maps</span><i class="fas fa-arrow-right" style="color: #4285F4;"></i></div><div class="map-choice-btn" data-map="yandex"><i class="fas fa-map" style="color: #FFCC00;"></i><span class="btn-text">Яндекс.Карты</span><i class="fas fa-arrow-right" style="color: #FFCC00;"></i></div><div class="map-choice-btn" data-map="2gis"><i class="fas fa-building" style="color: #ff6b00;"></i><span class="btn-text">2ГИС</span><i class="fas fa-arrow-right" style="color: #ff6b00;"></i></div></div><div class="address-text"><i class="fas fa-location-dot"></i> Адрес: г. Миасс, ул. Мамина-Сибиряка, 37</div><button class="copy-address-btn" id="copy-address-btn"><i class="fas fa-copy"></i> Скопировать адрес</button></div></div>
+
+  <!-- Герой-секция -->
+  <section class="new-hero"><div class="container"><h1>НОВИНКИ СЕЗОНА</h1><p>Первыми получайте доступ к самым свежим моделям от ведущих брендов.</p><a href="#new-products" class="btn primary">Смотреть новинки</a></div></section>
+
+  <!-- Новые товары -->
+  <section id="new-products" class="section container">
+    <h2>НОВЫЕ ПОСТУПЛЕНИЯ</h2>
+    <div class="filters">
+      <button class="btn active" data-filter="all">ВСЕ НОВИНКИ</button>
+      <button class="btn" data-filter="shoes">НОВАЯ ОБУВЬ</button>
+      <button class="btn" data-filter="accessories">НОВЫЕ АКСЕССУАРЫ</button>
+    </div>
+    <div class="cards" id="new-products-container"></div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="section container" style="background: var(--card-bg); padding: 40px; border-radius: 12px;">
+    <h2>ПОЧЕМУ СТОИТ ВЫБИРАТЬ НОВИНКИ?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 30px;">
+      <div style="text-align: center;"><div style="font-size: 40px;">🚀</div><h3 style="color: #fff;">Первыми на рынке</h3><p style="color: var(--muted);">Мы одни из первых привозим новейшие модели</p></div>
+      <div style="text-align: center;"><div style="font-size: 40px;">🏆</div><h3 style="color: #fff;">Эксклюзивные модели</h3><p style="color: var(--muted);">Некоторые новинки доступны только у нас</p></div>
+      <div style="text-align: center;"><div style="font-size: 40px;">🎁</div><h3 style="color: #fff;">Специальные условия</h3><p style="color: var(--muted);">На новинки действуют специальные цены</p></div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container">
+      <div class="subscribe"><h3>Узнавайте о новинках первыми</h3><form id="footer-subscribe"><input type="email" placeholder="Введите ваш email" required><button type="submit" class="btn primary">Подписаться</button></form></div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Магазин</h4><a href="index.html">Главная</a><a href="collection.html">Коллекции</a><a href="new.html">Новинки</a><a href="contacts.html">Контакты</a></div>
+        <div class="footer-col"><h4>Поддержка</h4><a href="#" class="footer-link" data-message="Доставка осуществляется по всей России. Сроки доставки: 3-7 рабочих дней. Стоимость доставки рассчитывается индивидуально.">Доставка</a><a href="#" class="footer-link" data-message="Мы принимаем оплату банковскими картами (Visa, MasterCard, МИР), а также наличными при самовывозе. Онлайн-оплата проходит через защищённый шлюз.">Оплата</a><a href="#" class="footer-link" data-message="Вы можете вернуть товар в течение 14 дней с момента получения. Товар должен быть в оригинальной упаковке и без следов носки. Для оформления возврата свяжитесь с нашей службой поддержки.">Возврат</a><a href="#" class="footer-link" data-message="Часто задаваемые вопросы: Как подобрать размер? Как отследить заказ? Как оформить возврат? Если вы не нашли ответ на свой вопрос, напишите нам на почту vdem9363@gmail.com или позвоните по телефону +7 (922) 740-07-18.">FAQ</a></div>
+        <div class="footer-col"><h4>Для клиентов</h4><a href="#" class="footer-link" data-message="Бонусная программа: За каждую покупку вы получаете бонусные баллы. 1 балл = 1 рубль. Бонусами можно оплатить до 30% стоимости следующего заказа. Накопительные скидки до 15% постоянным клиентам! Подробности уточняйте у менеджеров.">Бонусная программа</a><a href="#" class="footer-link" data-message="Гарантия: Мы предоставляем гарантию 6 месяцев на всю обувь. Гарантия распространяется на производственные дефекты. При обнаружении дефекта обратитесь в наш сервисный центр.">Гарантия</a><a href="#" class="footer-link" data-message="Сервисные центры: Вы можете обратиться в наши сервисные центры по адресам: г. Миасс, ул. Мамина-Сибиряка, 37; г. Челябинск, ул. Кирова, 100. Режим работы: Пн-Пт с 10:00 до 19:00. Телефон: +7 (922) 740-07-18.">Сервисные центры</a><a href="#" class="footer-link" data-message="Сотрудничество: Мы открыты для партнёрства! Если вы хотите стать нашим партнёром или дистрибьютором, свяжитесь с нами по email: vdem9363@gmail.com или по телефону: +7 (922) 740-07-18. Ждём ваших предложений!">Партнерам</a></div>
+        <div class="footer-col"><h4>Социальные сети</h4><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-instagram"></i> Instagram</a><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-vk"></i> VK</a><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-telegram"></i> Telegram</a><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-youtube"></i> YouTube</a></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 FlyHigh. Все права защищены. | Разработано с ❤️ для стиля.</p></div>
+    </div>
+  </footer>
+
+  <div id="cart-modal" class="modal"><div class="modal-content cart-modal-content"><button class="close" id="close-cart">&times;</button><h3>Ваша корзина (<span id="modal-cart-count">0</span>)</h3><div id="cart-items" class="cart-items-container"></div><p id="cart-total" class="cart-total">Итого: 0 ₽</p><div class="cart-buttons"><button id="checkout" class="btn primary">Оформить заказ</button></div></div></div>
+  
+  <script src="js/script.js"></script>
+  <script>
+    function showFooterNotification(message) {
+      const old = document.querySelector('.footer-notification');
+      if (old) old.remove();
+      const notification = document.createElement('div');
+      notification.className = 'footer-notification';
+      notification.innerHTML = `<div style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-info-circle" style="color: #e50914; font-size: 20px;"></i><span style="flex: 1;">${message}</span><button style="background: none; border: none; color: #888; cursor: pointer; font-size: 16px;">&times;</button></div>`;
+      document.body.appendChild(notification);
+      notification.querySelector('button').addEventListener('click', () => notification.remove());
+      setTimeout(() => { if (notification.parentNode) notification.remove(); }, 5000);
+    }
+    document.querySelectorAll('.footer-link, .social-link').forEach(link => {
+      link.addEventListener('click', (e) => { e.preventDefault(); const msg = link.dataset.message; if (msg) showFooterNotification(msg); });
+    });
+    
+    // НОВИНКИ - ЛОКАЛЬНЫЕ ИЗОБРАЖЕНИЯ
+    const newProducts = [
+      { id: 101, title: "Nike Air Max 2025", price: 34990, category: "shoes", image: "images/Nike Air Max 2025.png", sizes: [39,40,41,42,43,44] },
+      { id: 102, title: "Adidas NMD_S1", price: 36990, category: "shoes", image: "images/Adidas NMD_S1.png", sizes: [39,40,41,42,43,44] },
+      { id: 103, title: "Puma Future Rider", price: 26990, category: "shoes", image: "images/Puma Future Rider.png", sizes: [39,40,41,42,43,44] },
+      { id: 104, title: "Смарт-часы для бега", price: 12990, category: "accessories", image: "images/Смарт-часы для бега.jpg", sizes: [] },
+      { id: 105, title: "New Balance 5740", price: 28990, category: "shoes", image: "images/New Balance 5740.jpg", sizes: [39,40,41,42,43,44] },
+      { id: 106, title: "Умные носки с датчиками", price: 3990, category: "accessories", image: "images/Умные носки с датчиками.png", sizes: [] },
+      { id: 107, title: "Nike Dunk Low", price: 31990, category: "shoes", image: "images/Nike Dunk Low.png", sizes: [39,40,41,42,43,44] },
+      { id: 108, title: "Adidas Yeezy Slide", price: 12990, category: "shoes", image: "images/Adidas Yeezy Slide.jpg", sizes: [39,40,41,42,43,44] },
+      { id: 109, title: "Asics Gel-1130", price: 18990, category: "shoes", image: "images/Asics Gel-1130.png", sizes: [39,40,41,42,43,44] },
+      { id: 110, title: "Беговая бутылка", price: 2490, category: "accessories", image: "images/Беговая бутылка.jpg", sizes: [] }
+    ];
+
+    let currentFilter = 'all';
+
+    function filterNewProducts() {
+      if (currentFilter === 'all') return newProducts;
+      return newProducts.filter(p => p.category === currentFilter);
+    }
+
+    function renderNewProducts() {
+      const container = document.getElementById('new-products-container');
+      const products = filterNewProducts();
+      
+      container.innerHTML = products.map(product => `
+        <div class="card" data-category="${product.category}">
+          <span class="new-badge">НОВИНКА</span>
+          <div class="image-wrapper">
+            <img src="${product.image}" alt="${product.title}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'placeholder-img\'><i class=\'fas fa-shoe-prints\'></i><span>${product.title}</span></div>';">
+          </div>
+          <h3>${product.title}</h3>
+          <div class="price">${product.price.toLocaleString('ru-RU')} ₽</div>
+          ${product.sizes && product.sizes.length > 0 ? `
+            <div class="size-selector" data-product-id="${product.id}">
+              ${product.sizes.map(size => `<button class="size-btn" data-size="${size}">${size}</button>`).join('')}
+            </div>
+            <div class="selected-size-info" id="size-info-${product.id}">Выберите размер</div>
+          ` : '<div style="height: 50px;"></div>'}
+          <button class="btn add-to-cart-btn" data-id="${product.id}" data-title="${product.title}" data-price="${product.price}" ${product.sizes && product.sizes.length > 0 ? 'disabled' : ''}>Добавить в корзину</button>
+        </div>
+      `).join('');
+      
+      if (typeof window.initAddToCartButtons === 'function') window.initAddToCartButtons();
+      if (typeof window.initSizeSelectors === 'function') window.initSizeSelectors();
+      if (typeof window.updateCartUI === 'function') window.updateCartUI();
+    }
+
+    document.querySelectorAll('.filters .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderNewProducts();
+      });
+    });
+
+    renderNewProducts();
+
+    (function() {
+      const address = 'г. Миасс, ул. Мамина-Сибиряка, 37';
+      const encodedAddress = encodeURIComponent(address);
+      const mapUrls = { google: `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`, yandex: `https://yandex.ru/maps/?text=${encodedAddress}`, '2gis': `https://2gis.ru/search/${encodedAddress}` };
+      function openMapChoice() { document.getElementById('map-choice-modal').style.display = 'flex'; }
+      function closeMapChoice() { document.getElementById('map-choice-modal').style.display = 'none'; }
+      function openMap(service) { if (mapUrls[service]) window.open(mapUrls[service], '_blank'); closeMapChoice(); }
+      function copyAddress() { navigator.clipboard.writeText(address).then(() => alert('✅ Адрес скопирован: ' + address)).catch(() => alert('❌ Скопируйте вручную: ' + address)); }
+      document.getElementById('close-map-choice')?.addEventListener('click', closeMapChoice);
+      document.getElementById('copy-address-btn')?.addEventListener('click', copyAddress);
+      document.querySelectorAll('.map-choice-btn').forEach(btn => { btn.addEventListener('click', () => openMap(btn.dataset.map)); });
+      document.getElementById('map-choice-modal')?.addEventListener('click', (e) => { if (e.target === document.getElementById('map-choice-modal')) closeMapChoice(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyHigh — Коллекции | Все модели обуви</title>
+  <meta name="description" content="Полная коллекция обуви FlyHigh. Все модели кроссовок, кед, спортивной обуви от ведущих брендов. Большой выбор и лучшие цены.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>FH</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ КАРТОЧЕК НА COLLECTION.HTML */
+    .collection-hero {
+      background: linear-gradient(135deg, #000, #1a0a2a);
+      padding: 60px 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .collection-hero h1 { font-size: 42px; margin-bottom: 15px; color: #fff; }
+    .collection-hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 30px; }
+
+    /* ОСНОВНЫЕ СТИЛИ ДЛЯ КАРТОЧЕК */
+    #products .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    #products .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      border: 1px solid #222;
+      position: relative;
+      height: 100%;
+    }
+    
+    #products .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px var(--shadow);
+      border-color: #333;
+    }
+    
+    #products .card .image-wrapper {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    #products .card .image-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    
+    #products .card:hover .image-wrapper img {
+      transform: scale(1.05);
+    }
+    
+    #products .card h3 {
+      font-size: 18px;
+      margin: 0 0 10px 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+    }
+    
+    #products .price {
+      font-size: 22px;
+      margin: 10px 0 15px 0;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+    }
+    
+    /* ВЫБОР РАЗМЕРА */
+    .size-selector {
+      margin: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    
+    .size-btn {
+      background: #222;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s;
+      min-width: 45px;
+    }
+    
+    .size-btn:hover, .size-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+    
+    .selected-size-info {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 5px;
+      text-align: center;
+    }
+    
+    .add-to-cart-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      background: #222;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .add-to-cart-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    
+    .add-to-cart-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    /* ПАГИНАЦИЯ */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 50px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .page-number {
+      background: #222;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .page-number:hover, .page-number.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    .page-number.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    /* ФИЛЬТРЫ */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .filters .btn {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 10px 20px;
+      min-width: 100px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .filters .btn:hover, .filters .btn.active {
+      background: var(--accent);
+      border-color: #b00000;
+    }
+    
+    /* БРЕНДЫ */
+    .brands-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    
+    .brand-item {
+      text-align: center;
+      padding: 20px 25px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      min-width: 120px;
+    }
+    
+    .brand-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.08);
+    }
+    
+    /* АДАПТИВ */
+    @media (max-width: 1024px) {
+      #products .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      #products .cards { grid-template-columns: 1fr; }
+    }
+    
+    /* ПЛЕЙСХОЛДЕР ДЛЯ КАРТИНОК */
+    .placeholder-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 48px;
+    }
+    
+    .placeholder-img span {
+      font-size: 14px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2C2C2C"/><stop offset="100%" stop-color="#e50914"/></linearGradient></defs>
+        <path d="M20 50 L50 20 L80 50 L50 80 Z" fill="url(#grad)"/>
+        <circle cx="50" cy="70" r="10" fill="#000"/>
+        <text x="50" y="45" font-family="Arial" font-size="12" fill="#C0C0C0" text-anchor="middle">FlyHigh</text>
+      </svg>
+      FlyHigh
+    </div>
+    <nav><ul><li><a href="index.html">Главная</a></li><li><a href="collection.html" style="color: var(--accent);">Коллекции</a></li><li><a href="new.html">Новинки</a></li><li><a href="contacts.html">Контакты</a></li></ul></nav>
+    <div class="icons"><button class="btn" id="login-btn">Вход</button><button class="btn" id="register-btn">Регистрация</button><button class="btn primary" id="open-cart">Корзина (<span id="cart-count">0</span>)</button></div>
+  </header>
+
+  <!-- Модальные окна -->
+  <div id="login-modal" class="modal"><div class="modal-content"><span class="close" id="close-login">&times;</span><h2>Вход</h2><form id="login-form"><div class="form-group"><label>Email</label><input type="email" id="login-email" required></div><div class="form-group password-group"><label>Пароль</label><div class="password-input-wrapper"><input type="password" id="login-password" required><button type="button" class="toggle-password">👁️</button></div></div><div class="remember-me"><input type="checkbox" id="remember-login"><label>Запомнить меня</label></div><button type="submit" class="btn primary">Войти</button></form><div class="admin-link"><a href="#" id="admin-login-link">Вход для администратора</a></div></div></div>
+  <div id="register-modal" class="modal"><div class="modal-content"><span class="close" id="close-register">&times;</span><h2>Регистрация</h2><form id="register-form"><div class="form-group"><label>Имя</label><input type="text" id="register-name" required></div><div class="form-group"><label>Email</label><input type="email" id="register-email" required></div><div class="form-group password-group"><label>Пароль</label><div class="password-input-wrapper"><input type="password" id="register-password" required><button type="button" class="toggle-password">👁️</button></div></div><div class="remember-me"><input type="checkbox" id="remember-register"><label>Запомнить меня</label></div><button type="submit" class="btn primary">Зарегистрироваться</button></form></div></div>
+  <div id="admin-modal" class="modal"><div class="modal-content"><span class="close" id="close-admin">&times;</span><h2>Вход для администратора</h2><form id="admin-form"><div class="form-group"><label>Email администратора</label><input type="email" id="admin-email" required></div><div class="form-group password-group"><label>Пароль</label><div class="password-input-wrapper"><input type="password" id="admin-password" required><button type="button" class="toggle-password">👁️</button></div></div><div class="remember-me"><input type="checkbox" id="remember-admin"><label>Запомнить меня</label></div><button type="submit" class="btn primary">Войти</button></form></div></div>
+  <div id="map-choice-modal" class="modal map-choice-modal"><div class="modal-content"><span class="close" id="close-map-choice">&times;</span><h2><i class="fas fa-map-marked-alt"></i> Открыть в навигаторе</h2><div class="map-choice-buttons"><div class="map-choice-btn" data-map="google"><i class="fab fa-google" style="color: #4285F4;"></i><span class="btn-text">Google Maps</span><i class="fas fa-arrow-right" style="color: #4285F4;"></i></div><div class="map-choice-btn" data-map="yandex"><i class="fas fa-map" style="color: #FFCC00;"></i><span class="btn-text">Яндекс.Карты</span><i class="fas fa-arrow-right" style="color: #FFCC00;"></i></div><div class="map-choice-btn" data-map="2gis"><i class="fas fa-building" style="color: #ff6b00;"></i><span class="btn-text">2ГИС</span><i class="fas fa-arrow-right" style="color: #ff6b00;"></i></div></div><div class="address-text"><i class="fas fa-location-dot"></i> Адрес: г. Миасс, ул. Мамина-Сибиряка, 37</div><button class="copy-address-btn" id="copy-address-btn"><i class="fas fa-copy"></i> Скопировать адрес</button></div></div>
+
+  <!-- Герой-секция -->
+  <section class="collection-hero"><div class="container"><h1>ВСЯ КОЛЛЕКЦИЯ</h1><p>Более 100 моделей обуви от ведущих мировых брендов. Найдите свою идеальную пару.</p><a href="#products" class="btn primary">Смотреть коллекцию</a></div></section>
+
+  <!-- Все товары -->
+  <section id="products" class="section container">
+    <h2>ВСЕ МОДЕЛИ</h2>
+    <div class="filters">
+      <button class="btn" data-filter="all">ВСЕ</button>
+      <button class="btn" data-filter="shoes">ОБУВЬ</button>
+      <button class="btn" data-filter="accessories">АКСЕССУАРЫ</button>
+      <button class="btn" data-filter="men">МУЖСКИЕ</button>
+      <button class="btn" data-filter="women">ЖЕНСКИЕ</button>
+    </div>
+    <div class="cards" id="products-container"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- Бренды -->
+  <section class="section container" style="background: var(--card-bg); padding: 40px; border-radius: 12px;">
+    <h2>НАШИ БРЕНДЫ</h2>
+    <div class="brands-grid">
+      <div class="brand-item"><div class="brand-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M24 4.1L6 15.5 0 12.2 24 4.1zM24 7.9L6 19.3 0 16 24 7.9z" fill="#e50914"/></svg></div><div class="brand-name">Nike</div></div>
+      <div class="brand-item"><div class="brand-logo"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="4" height="14" rx="1" fill="#e50914"/><rect x="9" y="4" width="4" height="16" rx="1" fill="#e50914" opacity="0.85"/><rect x="16" y="2" width="4" height="18" rx="1" fill="#e50914" opacity="0.7"/></svg></div><div class="brand-name">Adidas</div></div>
+      <div class="brand-item"><div class="brand-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 9l10 7 10-7-10-7z" fill="#e50914" opacity="0.8"/><path d="M12 6L6 10.5 12 15l6-4.5-6-4.5z" fill="#e50914" opacity="0.6"/><circle cx="12" cy="10.5" r="2" fill="#e50914"/></svg></div><div class="brand-name">Puma</div></div>
+      <div class="brand-item"><div class="brand-logo"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="4" height="10" rx="1" fill="#e50914"/><rect x="9" y="6" width="4" height="12" rx="1" fill="#e50914" opacity="0.8"/><rect x="15" y="4" width="4" height="14" rx="1" fill="#e50914" opacity="0.6"/></svg></div><div class="brand-name">Reebok</div></div>
+      <div class="brand-item"><div class="brand-logo"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="3" height="12" rx="0.5" fill="#e50914"/><rect x="7" y="5" width="3" height="14" rx="0.5" fill="#e50914" opacity="0.85"/><rect x="12" y="3" width="3" height="16" rx="0.5" fill="#e50914" opacity="0.7"/><rect x="17" y="9" width="3" height="10" rx="0.5" fill="#e50914" opacity="0.5"/></svg></div><div class="brand-name">New Balance</div></div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container">
+      <div class="subscribe"><h3>Узнавайте о новых поступлениях</h3><form id="footer-subscribe"><input type="email" placeholder="Введите ваш email" required><button type="submit" class="btn primary">Подписаться</button></form></div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Магазин</h4><a href="index.html">Главная</a><a href="collection.html">Коллекции</a><a href="new.html">Новинки</a><a href="contacts.html">Контакты</a></div>
+        <div class="footer-col"><h4>Поддержка</h4><a href="#" class="footer-link" data-message="Доставка осуществляется по всей России. Сроки доставки: 3-7 рабочих дней. Стоимость доставки рассчитывается индивидуально.">Доставка</a><a href="#" class="footer-link" data-message="Мы принимаем оплату банковскими картами (Visa, MasterCard, МИР), а также наличными при самовывозе. Онлайн-оплата проходит через защищённый шлюз.">Оплата</a><a href="#" class="footer-link" data-message="Вы можете вернуть товар в течение 14 дней с момента получения. Товар должен быть в оригинальной упаковке и без следов носки. Для оформления возврата свяжитесь с нашей службой поддержки.">Возврат</a><a href="#" class="footer-link" data-message="Часто задаваемые вопросы: Как подобрать размер? Как отследить заказ? Как оформить возврат? Если вы не нашли ответ на свой вопрос, напишите нам на почту vdem9363@gmail.com или позвоните по телефону +7 (922) 740-07-18.">FAQ</a></div>
+        <div class="footer-col"><h4>Для клиентов</h4><a href="#" class="footer-link" data-message="Бонусная программа: За каждую покупку вы получаете бонусные баллы. 1 балл = 1 рубль. Бонусами можно оплатить до 30% стоимости следующего заказа. Накопительные скидки до 15% постоянным клиентам! Подробности уточняйте у менеджеров.">Бонусная программа</a><a href="#" class="footer-link" data-message="Гарантия: Мы предоставляем гарантию 6 месяцев на всю обувь. Гарантия распространяется на производственные дефекты. При обнаружении дефекта обратитесь в наш сервисный центр.">Гарантия</a><a href="#" class="footer-link" data-message="Сервисные центры: Вы можете обратиться в наши сервисные центры по адресам: г. Миасс, ул. Мамина-Сибиряка, 37; г. Челябинск, ул. Кирова, 100. Режим работы: Пн-Пт с 10:00 до 19:00. Телефон: +7 (922) 740-07-18.">Сервисные центры</a><a href="#" class="footer-link" data-message="Сотрудничество: Мы открыты для партнёрства! Если вы хотите стать нашим партнёром или дистрибьютором, свяжитесь с нами по email: vdem9363@gmail.com или по телефону: +7 (922) 740-07-18. Ждём ваших предложений!">Партнерам</a></div>
+        <div class="footer-col"><h4>Социальные сети</h4><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-instagram"></i> Instagram</a><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-vk"></i> VK</a><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-telegram"></i> Telegram</a><a href="#" class="social-link" data-message="Наш магазин открылся недавно, приносим свои извинения за отсутствие наших соц сетей. Они уже в разработке, проблема скоро будет решена! Следите за обновлениями."><i class="fab fa-youtube"></i> YouTube</a></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 FlyHigh. Все права защищены. | Разработано с ❤️ для стиля.</p></div>
+    </div>
+  </footer>
+
+  <div id="cart-modal" class="modal"><div class="modal-content cart-modal-content"><button class="close" id="close-cart">&times;</button><h3>Ваша корзина (<span id="modal-cart-count">0</span>)</h3><div id="cart-items" class="cart-items-container"></div><p id="cart-total" class="cart-total">Итого: 0 ₽</p><div class="cart-buttons"><button id="checkout" class="btn primary">Оформить заказ</button></div></div></div>
+  
+  <script src="js/script.js"></script>
+  <script>
+    // ============================================
+    // ПОЛНЫЙ СПИСОК ТОВАРОВ ДЛЯ COLLECTION.HTML
+    // ============================================
+    
+    const allProducts = [
+      { id: 1, title: "Nike Air Zoom", price: 29990, category: "shoes men", image: "images/NIKE AIR ZOOM.png", sizes: [39,40,41,42,43,44] },
+      { id: 2, title: "Adidas Ultraboost", price: 32990, category: "shoes men", image: "images/Adidas Ultraboost.png", sizes: [39,40,41,42,43,44] },
+      { id: 3, title: "Puma RS-X", price: 23990, category: "shoes men", image: "images/Puma RS-X.png", sizes: [39,40,41,42,43,44] },
+      { id: 4, title: "Reebok Aztec", price: 19990, category: "shoes men", image: "images/REEBOK AZTEC.png", sizes: [39,40,41,42,43,44] },
+      { id: 5, title: "Спортивные носки Nike", price: 1990, category: "accessories", image: "images/Спортивные носки Nike.jpg", sizes: [] },
+      { id: 6, title: "Светящиеся шнурки", price: 2490, category: "accessories", image: "images/Светящиеся шнурки.jpeg", sizes: [] },
+      { id: 7, title: "Nike Air Force 1 Women", price: 27990, category: "shoes women", image: "images/Nike Air Force 1 Women.png", sizes: [35,36,37,38,39,40] },
+      { id: 8, title: "Adidas Superstar Women", price: 24990, category: "shoes women", image: "images/Adidas Superstar Women.png", sizes: [35,36,37,38,39,40] },
+      { id: 9, title: "New Balance 574", price: 21990, category: "shoes men", image: "images/New Balance 574.jpg", sizes: [39,40,41,42,43,44] },
+      { id: 10, title: "Asics Gel-Kayano", price: 25990, category: "shoes men", image: "images/Asics Gel-Kayano.jpg", sizes: [39,40,41,42,43,44] },
+      { id: 11, title: "Saucony Shadow 5000", price: 18990, category: "shoes men", image: "images/Saucony Shadow 5000.png", sizes: [39,40,41,42,43,44] },
+      { id: 12, title: "Hoka One One Clifton", price: 27990, category: "shoes men", image: "images/Hoka One One Clifton.jpg", sizes: [39,40,41,42,43,44] },
+      { id: 13, title: "Mizuno Wave Rider", price: 23990, category: "shoes men", image: "images/Mizuno Wave Rider.png", sizes: [39,40,41,42,43,44] },
+      { id: 14, title: "Nike Air Max 2025", price: 34990, category: "shoes men", image: "images/Nike Air Max 2025.png", sizes: [39,40,41,42,43,44] },
+      { id: 15, title: "Adidas NMD_S1", price: 36990, category: "shoes men", image: "images/Adidas NMD_S1.png", sizes: [39,40,41,42,43,44] },
+      { id: 16, title: "Puma Future Rider", price: 26990, category: "shoes men", image: "images/Puma Future Rider.png", sizes: [39,40,41,42,43,44] },
+      { id: 17, title: "New Balance 5740", price: 28990, category: "shoes men", image: "images/New Balance 5740.jpg", sizes: [39,40,41,42,43,44] },
+      { id: 18, title: "Nike Air Zoom Women", price: 28990, category: "shoes women", image: "images/Nike Air Zoom Women.png", sizes: [35,36,37,38,39,40] },
+      { id: 19, title: "Adidas Ultraboost Women", price: 31990, category: "shoes women", image: "images/Adidas Ultraboost Women.png", sizes: [35,36,37,38,39,40] },
+      { id: 20, title: "Puma Cali Women", price: 20990, category: "shoes women", image: "images/Puma Cali Women.png", sizes: [35,36,37,38,39,40] },
+      { id: 21, title: "Reebok Club C Women", price: 17990, category: "shoes women", image: "images/Reebok Club C Women.png", sizes: [35,36,37,38,39,40] },
+      { id: 22, title: "Кепка Nike", price: 3490, category: "accessories", image: "images/Кепка Nike.png", sizes: [] },
+      { id: 23, title: "Рюкзак Adidas", price: 4990, category: "accessories", image: "images/Рюкзак Adidas.jpg", sizes: [] },
+      { id: 24, title: "Бутылка для воды", price: 1290, category: "accessories", image: "images/Бутылка для воды.jpeg", sizes: [] },
+      { id: 25, title: "Кроссовки Jordan 1", price: 35990, category: "shoes men", image: "images/Кроссовки Jordan 1.jpeg", sizes: [39,40,41,42,43,44] },
+      { id: 26, title: "Кроссовки Nike Dunk", price: 27990, category: "shoes men", image: "images/Кроссовки Nike Dunk.png", sizes: [39,40,41,42,43,44] },
+      { id: 27, title: "Кроссовки Adidas Forum", price: 24990, category: "shoes men", image: "images/Кроссовки Adidas Forum.png", sizes: [39,40,41,42,43,44] },
+      { id: 28, title: "Кроссовки Puma Suede", price: 18990, category: "shoes men", image: "images/Кроссовки Puma Suede.png", sizes: [39,40,41,42,43,44] }
+    ];
+
+    let currentFilter = 'all';
+    let currentPage = 1;
+    const itemsPerPage = 12;
+
+    function filterProducts() {
+      if (currentFilter === 'all') return allProducts;
+      return allProducts.filter(p => p.category.includes(currentFilter));
+    }
+
+    function getPaginatedProducts() {
+      const filtered = filterProducts();
+      const start = (currentPage - 1) * itemsPerPage;
+      return filtered.slice(start, start + itemsPerPage);
+    }
+
+    function getTotalPages() {
+      return Math.ceil(filterProducts().length / itemsPerPage);
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('products-container');
+      if (!container) return;
+      
+      const products = getPaginatedProducts();
+      
+      if (products.length === 0) {
+        container.innerHTML = '<div style="text-align: center; padding: 50px; grid-column: 1/-1;">Товаров не найдено</div>';
+        return;
+      }
+      
+      container.innerHTML = products.map(product => `
+        <div class="card" data-category="${product.category}" data-product-id="${product.id}">
+          <div class="image-wrapper">
+            <img src="${product.image}" alt="${product.title}" 
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'placeholder-img\'><i class=\'fas fa-shoe-prints\'></i><span>${product.title}</span></div>'">
+          </div>
+          <h3>${product.title}</h3>
+          <div class="price">${product.price.toLocaleString('ru-RU')} ₽</div>
+          ${product.sizes && product.sizes.length > 0 ? `
+            <div class="size-selector" data-product-id="${product.id}">
+              ${product.sizes.map(size => `<button class="size-btn" data-size="${size}">${size}</button>`).join('')}
+            </div>
+            <div class="selected-size-info" id="size-info-${product.id}">Выберите размер</div>
+          ` : '<div style="height: 50px;"></div>'}
+          <button class="add-to-cart-btn" data-id="${product.id}" data-title="${product.title}" data-price="${product.price}" ${product.sizes && product.sizes.length > 0 ? 'disabled' : ''}>Добавить в корзину</button>
+        </div>
+      `).join('');
+      
+      // Инициализируем кнопки после рендера
+      if (typeof window.initAddToCartButtons === 'function') {
+        window.initAddToCartButtons();
+      }
+      if (typeof window.initSizeSelectors === 'function') {
+        window.initSizeSelectors();
+      }
+    }
+
+    function renderPagination() {
+      const totalPages = getTotalPages();
+      const paginationDiv = document.getElementById('pagination');
+      if (!paginationDiv) return;
+      
+      if (totalPages <= 1) {
+        paginationDiv.innerHTML = '';
+        return;
+      }
+      
+      let html = `<button class="page-number ${currentPage === 1 ? 'disabled' : ''}" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+      
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+          html += `<button class="page-number ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        } else if (i === currentPage - 2 || i === currentPage + 2) {
+          html += `<span style="color: #666; padding: 10px;">...</span>`;
+        }
+      }
+      
+      html += `<button class="page-number ${currentPage === totalPages ? 'disabled' : ''}" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+      paginationDiv.innerHTML = html;
+      
+      paginationDiv.querySelectorAll('.page-number').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const page = parseInt(btn.dataset.page);
+          if (page && page >= 1 && page <= totalPages) {
+            currentPage = page;
+            renderProducts();
+            renderPagination();
+            window.scrollTo({ top: document.getElementById('products').offsetTop - 100, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    // ФИЛЬТРЫ
+    document.querySelectorAll('.filters .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        currentPage = 1;
+        renderProducts();
+        renderPagination();
+      });
+    });
+
+    // ПАРАМЕТРЫ ИЗ URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const filterParam = urlParams.get('filter');
+    if (filterParam && (filterParam === 'men' || filterParam === 'women' || filterParam === 'shoes' || filterParam === 'accessories')) {
+      currentFilter = filterParam;
+      document.querySelectorAll('.filters .btn').forEach(btn => {
+        if (btn.dataset.filter === filterParam) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    } else {
+      document.querySelector('.filters .btn[data-filter="all"]')?.classList.add('active');
+    }
+
+    // ЗАПУСК
+    renderProducts();
+    renderPagination();
+
+    // УВЕДОМЛЕНИЯ ДЛЯ ФУТЕРА
+    function showFooterNotification(message) {
+      const old = document.querySelector('.footer-notification');
+      if (old) old.remove();
+      const notification = document.createElement('div');
+      notification.className = 'footer-notification';
+      notification.innerHTML = `<div style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-info-circle" style="color: #e50914; font-size: 20px;"></i><span style="flex: 1;">${message}</span><button style="background: none; border: none; color: #888; cursor: pointer; font-size: 16px;">&times;</button></div>`;
+      document.body.appendChild(notification);
+      notification.querySelector('button').addEventListener('click', () => notification.remove());
+      setTimeout(() => { if (notification.parentNode) notification.remove(); }, 5000);
+    }
+    
+    document.querySelectorAll('.footer-link, .social-link').forEach(link => {
+      link.addEventListener('click', (e) => { 
+        e.preventDefault(); 
+        const msg = link.dataset.message; 
+        if (msg) showFooterNotification(msg); 
+      });
+    });
+
+    // КАРТА
+    (function() {
+      const address = 'г. Миасс, ул. Мамина-Сибиряка, 37';
+      const encodedAddress = encodeURIComponent(address);
+      const mapUrls = { google: `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`, yandex: `https://yandex.ru/maps/?text=${encodedAddress}`, '2gis': `https://2gis.ru/search/${encodedAddress}` };
+      function openMapChoice() { document.getElementById('map-choice-modal').style.display = 'flex'; }
+      function closeMapChoice() { document.getElementById('map-choice-modal').style.display = 'none'; }
+      function openMap(service) { if (mapUrls[service]) window.open(mapUrls[service], '_blank'); closeMapChoice(); }
+      function copyAddress() { navigator.clipboard.writeText(address).then(() => alert('✅ Адрес скопирован: ' + address)).catch(() => alert('❌ Скопируйте вручную: ' + address)); }
+      document.getElementById('close-map-choice')?.addEventListener('click', closeMapChoice);
+      document.getElementById('copy-address-btn')?.addEventListener('click', copyAddress);
+      document.querySelectorAll('.map-choice-btn').forEach(btn => { btn.addEventListener('click', () => openMap(btn.dataset.map)); });
+      document.getElementById('map-choice-modal')?.addEventListener('click', (e) => { if (e.target === document.getElementById('map-choice-modal')) closeMapChoice(); });
+    })();
+  </script>
+</body>
+</html>
